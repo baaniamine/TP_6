@@ -28,11 +28,11 @@ public class Reservation {
     @JoinColumn(name = "salle_id", nullable = false)
     private Salle salle;
 
-    // Annotation @Version pour l'optimistic locking
+    // @Version annotation for optimistic locking
     @Version
     private Long version;
 
-    // Constructeur par défaut requis par JPA
+    // Default constructor required by JPA
     public Reservation() {
     }
 
@@ -42,7 +42,7 @@ public class Reservation {
         this.motif = motif;
     }
 
-    // Getters et Setters
+    // Getters and setters
     public Long getId() {
         return id;
     }

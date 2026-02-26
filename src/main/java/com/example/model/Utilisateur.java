@@ -19,7 +19,7 @@ public class Utilisateur {
     @Column(unique = true, nullable = false)
     private String email;
 
-    // Constructeur par défaut requis par JPA
+    // Default constructor required by JPA
     public Utilisateur() {
     }
 
@@ -29,7 +29,7 @@ public class Utilisateur {
         this.email = email;
     }
 
-    // Getters et Setters
+    // Getters and setters
     public Long getId() {
         return id;
     }

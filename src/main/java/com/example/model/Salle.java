@@ -19,7 +19,7 @@ public class Salle {
     @Column(length = 500)
     private String description;
 
-    // Constructeur par défaut requis par JPA
+    // Default constructor required by JPA
     public Salle() {
     }
 
@@ -28,7 +28,7 @@ public class Salle {
         this.capacite = capacite;
     }
 
-    // Getters et Setters
+    // Getters and setters
     public Long getId() {
         return id;
     }

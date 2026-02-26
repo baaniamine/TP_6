@@ -33,10 +33,10 @@ public class OptimisticLockingRetryHandler {
                 Reservation reservation = reservationOpt.get();
                 System.out.println("Tentative " + attempts + " : Réservation récupérée, version = " + reservation.getVersion());
 
-                // Appliquer l'opération sur la réservation
+                // Apply the operation to the reservation
                 operation.accept(reservation);
 
-                // Mettre à jour la réservation
+                // Update the reservation
                 reservationService.update(reservation);
 
                 success = true;
@@ -49,9 +49,9 @@ public class OptimisticLockingRetryHandler {
                     throw e;
                 }
 
-                // Attendre un peu avant de réessayer
+                // Wait a bit before retrying
                 try {
-                    Thread.sleep(100 * attempts); // Backoff exponentiel
+                    Thread.sleep(100 * attempts); // Exponential backoff
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                     throw new RuntimeException("Interruption pendant l'attente", ie);
